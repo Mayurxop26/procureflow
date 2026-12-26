@@ -1,0 +1,315 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "procureflow.admin",
+    "type": "application",
+    "title": "Administration",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/admin/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "procureflow.titles": {
+    "Requisitions": "All Requests",
+    "ApprovalHistory": "Audit History",
+    "Users": "Users",
+    "Departments": "Departments"
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ListReport.ListReportController": {
+            "controllerName": "procureflow.shared.ListTitle"
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "minUI5Version": "1.148.0",
+      "libs": {
+        "sap.m": {},
+        "sap.f": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {},
+        "sap.viz": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "Dashboard",
+          "target": "Dashboard"
+        },
+        {
+          "pattern": "Reports:?query:",
+          "name": "Reports",
+          "target": "Reports"
+        },
+        {
+          "pattern": "Requisitions:?query:",
+          "name": "RequisitionsList",
+          "target": "RequisitionsList"
+        },
+        {
+          "pattern": "Requisitions({key}):?query:",
+          "name": "RequisitionsDetails",
+          "target": "RequisitionsDetails"
+        },
+        {
+          "pattern": "ApprovalHistory:?query:",
+          "name": "ApprovalHistoryList",
+          "target": "ApprovalHistoryList"
+        },
+        {
+          "pattern": "Users:?query:",
+          "name": "UsersList",
+          "target": "UsersList"
+        },
+        {
+          "pattern": "Users({key}):?query:",
+          "name": "UsersDetails",
+          "target": "UsersDetails"
+        },
+        {
+          "pattern": "Departments:?query:",
+          "name": "DepartmentsList",
+          "target": "DepartmentsList"
+        },
+        {
+          "pattern": "Departments({key}):?query:",
+          "name": "DepartmentsDetails",
+          "target": "DepartmentsDetails"
+        }
+      ],
+      "targets": {
+        "Dashboard": {
+          "type": "Component",
+          "id": "Dashboard",
+          "name": "sap.fe.core.fpm",
+          "options": {
+            "settings": {
+              "viewName": "procureflow.admin.ext.Dashboard",
+              "contextPath": "/Requisitions"
+            }
+          }
+        },
+        "Reports": {
+          "type": "Component",
+          "id": "Reports",
+          "name": "sap.fe.core.fpm",
+          "options": {
+            "settings": {
+              "viewName": "procureflow.admin.ext.Reports",
+              "contextPath": "/Requisitions"
+            }
+          }
+        },
+        "RequisitionsList": {
+          "type": "Component",
+          "id": "RequisitionsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Requisitions",
+              "initialLoad": "Enabled",
+              "variantManagement": "None",
+              "navigation": {
+                "Requisitions": {
+                  "detail": {
+                    "route": "RequisitionsDetails"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "None"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "RequisitionsDetails": {
+          "type": "Component",
+          "id": "RequisitionsDetails",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Requisitions",
+              "editableHeaderContent": false,
+              "controlConfiguration": {
+                "items/@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "None",
+                    "enableExport": false,
+                    "personalization": false,
+                    "enablePaste": false,
+                    "disableCopyToClipboard": true
+                  }
+                },
+                "approvals/@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "None",
+                    "enableExport": false,
+                    "personalization": false,
+                    "enablePaste": false,
+                    "disableCopyToClipboard": true
+                  }
+                },
+                "history/@com.sap.vocabularies.UI.v1.LineItem#request": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "None",
+                    "enableExport": false,
+                    "personalization": false,
+                    "enablePaste": false,
+                    "disableCopyToClipboard": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ApprovalHistoryList": {
+          "type": "Component",
+          "id": "ApprovalHistoryList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/ApprovalHistory",
+              "initialLoad": "Enabled",
+              "variantManagement": "None",
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "None"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "UsersList": {
+          "type": "Component",
+          "id": "UsersList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Users",
+              "initialLoad": "Enabled",
+              "variantManagement": "None",
+              "navigation": {
+                "Users": {
+                  "detail": {
+                    "route": "UsersDetails"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "None"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "UsersDetails": {
+          "type": "Component",
+          "id": "UsersDetails",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Users",
+              "editableHeaderContent": false,
+              "controlConfiguration": {}
+            }
+          }
+        },
+        "DepartmentsList": {
+          "type": "Component",
+          "id": "DepartmentsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Departments",
+              "enhanceI18n": "i18n/departments.properties",
+              "initialLoad": "Enabled",
+              "variantManagement": "None",
+              "navigation": {
+                "Departments": {
+                  "detail": {
+                    "route": "DepartmentsDetails"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "Multi"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "DepartmentsDetails": {
+          "type": "Component",
+          "id": "DepartmentsDetails",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Departments",
+              "enhanceI18n": "i18n/departments.properties",
+              "editableHeaderContent": false,
+              "controlConfiguration": {}
+            }
+          }
+        }
+      }
+    }
+  }
+}

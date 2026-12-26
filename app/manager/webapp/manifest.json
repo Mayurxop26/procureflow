@@ -1,0 +1,213 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "procureflow.manager",
+    "type": "application",
+    "title": "Approvals",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/manager/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "procureflow.titles": {
+    "Requisitions": "Approval Inbox",
+    "Approvals": "Approval History"
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ListReport.ListReportController": {
+            "controllerName": "procureflow.shared.ListTitle"
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "minUI5Version": "1.148.0",
+      "libs": {
+        "sap.m": {},
+        "sap.f": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "Dashboard",
+          "target": "Dashboard"
+        },
+        {
+          "pattern": "Requisitions:?query:",
+          "name": "RequisitionsList",
+          "target": "RequisitionsList"
+        },
+        {
+          "pattern": "Requisitions({key}):?query:",
+          "name": "RequisitionsDetails",
+          "target": "RequisitionsDetails"
+        },
+        {
+          "pattern": "Approvals:?query:",
+          "name": "ApprovalsList",
+          "target": "ApprovalsList"
+        }
+      ],
+      "targets": {
+        "Dashboard": {
+          "type": "Component",
+          "id": "Dashboard",
+          "name": "sap.fe.core.fpm",
+          "options": {
+            "settings": {
+              "viewName": "procureflow.manager.ext.Dashboard",
+              "contextPath": "/Requisitions"
+            }
+          }
+        },
+        "RequisitionsList": {
+          "type": "Component",
+          "id": "RequisitionsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Requisitions",
+              "initialLoad": "Enabled",
+              "variantManagement": "None",
+              "navigation": {
+                "Requisitions": {
+                  "detail": {
+                    "route": "RequisitionsDetails"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "None"
+                  }
+                }
+              },
+              "views": {
+                "paths": [
+                  {
+                    "key": "pending",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#pending"
+                  },
+                  {
+                    "key": "approved",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#approved"
+                  },
+                  {
+                    "key": "rejected",
+                    "annotationPath": "com.sap.vocabularies.UI.v1.SelectionPresentationVariant#rejected"
+                  }
+                ],
+                "showCounts": true
+              }
+            }
+          }
+        },
+        "RequisitionsDetails": {
+          "type": "Component",
+          "id": "RequisitionsDetails",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Requisitions",
+              "editableHeaderContent": false,
+              "controlConfiguration": {
+                "items/@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "None",
+                    "enableExport": false,
+                    "personalization": false,
+                    "enablePaste": false,
+                    "disableCopyToClipboard": true
+                  }
+                },
+                "approvals/@com.sap.vocabularies.UI.v1.LineItem#request": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "None",
+                    "enableExport": false,
+                    "personalization": false,
+                    "enablePaste": false,
+                    "disableCopyToClipboard": true
+                  }
+                },
+                "history/@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "None",
+                    "enableExport": false,
+                    "personalization": false,
+                    "enablePaste": false,
+                    "disableCopyToClipboard": true
+                  }
+                }
+              }
+            }
+          }
+        },
+        "ApprovalsList": {
+          "type": "Component",
+          "id": "ApprovalsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Approvals",
+              "initialLoad": "Enabled",
+              "variantManagement": "None",
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "None"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

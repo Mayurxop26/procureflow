@@ -1,0 +1,101 @@
+<mvc:View controllerName="procureflow.admin.ext.Reports" height="100%"
+  xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:f="sap.f" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout"
+  xmlns:viz="sap.viz.ui5.controls" xmlns:data="sap.viz.ui5.data" xmlns:feeds="sap.viz.ui5.controls.common.feeds"
+  xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+  core:require="{ format: 'procureflow/shared/format' }">
+  <f:DynamicPage id="page" toggleHeaderOnTitleClick="false" busy="{dash>/busy}">
+    <f:title>
+      <f:DynamicPageTitle id="title">
+        <f:heading><Title id="heading" text="Reports and Analytics" level="H1" /></f:heading>
+        <f:actions><Button id="next" text="Open All Requests" press=".onOpen" app:target="Requisitions" /></f:actions>
+      </f:DynamicPageTitle>
+    </f:title>
+    <f:content>
+      <VBox id="content">
+        <MessageStrip id="error" text="{dash>/error}" type="Error" showIcon="true" visible="{= !!${dash>/error} }" />
+        <Text id="note" class="sapUiSmallMarginBottom" text="Estimated amounts in Indian rupees. Months and departments count submitted requests; months follow the creation date." />
+        <l:Grid id="grid" width="auto" class="sapUiSmallNegativeMarginBeginEnd" defaultSpan="XL6 L6 M12 S12" hSpacing="1" vSpacing="1">
+          <Panel id="monthChartPanel" headerText="Amount by Month" backgroundDesign="Solid">
+            <viz:VizFrame id="monthChart" vizType="column" width="100%" height="18rem" uiConfig="{ applicationSet: 'fiori' }">
+              <viz:dataset>
+                <data:FlattenedDataset data="{dash>/months}">
+                  <data:dimensions><data:DimensionDefinition name="Month" value="{dash>monthName}" /></data:dimensions>
+                  <data:measures><data:MeasureDefinition name="Requested (INR)" value="{dash>requestedAmount}" /><data:MeasureDefinition name="Approved (INR)" value="{dash>approvedAmount}" /></data:measures>
+                </data:FlattenedDataset>
+              </viz:dataset>
+              <viz:feeds>
+                <feeds:FeedItem uid="valueAxis" type="Measure" values="Requested (INR),Approved (INR)" />
+                <feeds:FeedItem uid="categoryAxis" type="Dimension" values="Month" />
+              </viz:feeds>
+            </viz:VizFrame>
+          </Panel>
+          <Table id="monthTable" items="{dash>/months}">
+            <headerToolbar><OverflowToolbar design="Solid"><Title text="By Month" level="H2" /></OverflowToolbar></headerToolbar>
+            <columns>
+              <Column><Text text="Month" /></Column>
+              <Column hAlign="End"><Text text="Requests" /></Column>
+              <Column hAlign="End"><Text text="Requested" /></Column>
+              <Column hAlign="End"><Text text="Approved" /></Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <Text text="{dash>monthName}" />
+                <Text text="{dash>requests}" />
+                <Text text="{ path: 'dash>requestedAmount', formatter: 'format.amount' }" />
+                <Text text="{ path: 'dash>approvedAmount', formatter: 'format.amount' }" />
+              </ColumnListItem>
+            </items>
+          </Table>
+          <Panel id="departmentChartPanel" headerText="Amount by Department" backgroundDesign="Solid">
+            <layoutData><l:GridData span="XL6 L6 M12 S12" linebreak="true" /></layoutData>
+            <viz:VizFrame id="departmentChart" vizType="bar" width="100%" height="18rem" uiConfig="{ applicationSet: 'fiori' }">
+              <viz:dataset>
+                <data:FlattenedDataset data="{dash>/departments}">
+                  <data:dimensions><data:DimensionDefinition name="Department" value="{dash>departmentName}" /></data:dimensions>
+                  <data:measures><data:MeasureDefinition name="Requested (INR)" value="{dash>requestedAmount}" /><data:MeasureDefinition name="Approved (INR)" value="{dash>approvedAmount}" /></data:measures>
+                </data:FlattenedDataset>
+              </viz:dataset>
+              <viz:feeds>
+                <feeds:FeedItem uid="valueAxis" type="Measure" values="Requested (INR),Approved (INR)" />
+                <feeds:FeedItem uid="categoryAxis" type="Dimension" values="Department" />
+              </viz:feeds>
+            </viz:VizFrame>
+          </Panel>
+          <Table id="departmentTable" items="{dash>/departments}">
+            <headerToolbar><OverflowToolbar design="Solid"><Title text="By Department" level="H2" /></OverflowToolbar></headerToolbar>
+            <columns>
+              <Column><Text text="Department" /></Column>
+              <Column hAlign="End"><Text text="Requests" /></Column>
+              <Column hAlign="End"><Text text="Requested" /></Column>
+              <Column hAlign="End"><Text text="Approved" /></Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <Text text="{dash>departmentName}" />
+                <Text text="{dash>requests}" />
+                <Text text="{ path: 'dash>requestedAmount', formatter: 'format.amount' }" />
+                <Text text="{ path: 'dash>approvedAmount', formatter: 'format.amount' }" />
+              </ColumnListItem>
+            </items>
+          </Table>
+          <Table id="statusTable" items="{dash>/statuses}">
+            <layoutData><l:GridData span="XL6 L6 M12 S12" linebreak="true" /></layoutData>
+            <headerToolbar><OverflowToolbar design="Solid"><Title text="By Status" level="H2" /></OverflowToolbar></headerToolbar>
+            <columns>
+              <Column><Text text="Status" /></Column>
+              <Column hAlign="End"><Text text="Requests" /></Column>
+              <Column hAlign="End"><Text text="Amount" /></Column>
+            </columns>
+            <items>
+              <ColumnListItem>
+                <Text text="{dash>statusName}" />
+                <Text text="{dash>requests}" />
+                <Text text="{ path: 'dash>amount', formatter: 'format.amount' }" />
+              </ColumnListItem>
+            </items>
+          </Table>
+        </l:Grid>
+      </VBox>
+    </f:content>
+  </f:DynamicPage>
+</mvc:View>

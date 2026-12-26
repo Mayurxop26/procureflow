@@ -1,0 +1,10 @@
+ID;fullName;email;passwordHash;role;department_code;active
+a0000000-0000-4000-8000-000000000001;Asha Verma;asha.verma@procureflow.example;scrypt$16384$8$1$25cYjb/KeY4RS00ogFTZ4A==$Qorr18SAYl41B/RhvNHIkLhNyQ81cmPLJD9c8/rf5OfZ4Q+C91YXuKNLQdlPDRV3nI4CHJBu0YLntVLdwmOn9A==;EMPLOYEE;IT;true
+a0000000-0000-4000-8000-000000000002;Rohan Mehta;rohan.mehta@procureflow.example;scrypt$16384$8$1$lwzHcu2IXLiB+Jn8Wmb3ZA==$Ca2h1Ynos/IhPnrX6AxL6BzfbSkR5WnxpFpGKtkO57azMIikqCecQt3jXvLbk4grUDEA8HEHnFlHNe0oAsxMEA==;EMPLOYEE;IT;true
+a0000000-0000-4000-8000-000000000003;Kavya Nair;kavya.nair@procureflow.example;scrypt$16384$8$1$V3rbuobgJ7TtPHbywXFDwQ==$bwbpfW94CsbCwmpANbcmf14h0RdFf634elF/SzFN8NCYav0HEsx0G9207O2CetFL4o3MDjJVluPrULAG6R0Xvw==;EMPLOYEE;HR;true
+a0000000-0000-4000-8000-000000000004;Farhan Ali;farhan.ali@procureflow.example;scrypt$16384$8$1$fDbpiF71Cp7XI7pPqKZWMg==$NpKUbFG/tJFrj4UDNs7PQEI616kAl/QAMbMDsRXUC5P/bKiX6J8tqHdktBN1CH9nEwBmVYXo+qiumNbsS0+gxw==;EMPLOYEE;FIN;true
+a0000000-0000-4000-8000-000000000005;Priya Sharma;priya.sharma@procureflow.example;scrypt$16384$8$1$qK1qABGBT4FchI8ZTqBj+A==$G3KIFmdrYTzS2ETkj3R8/ZkYyvOAo7mms2D8WADa0xLakVp85k6qG9ShZsD3v4zRsQII2weTuqFHG/BLSLtOIw==;MANAGER;IT;true
+a0000000-0000-4000-8000-000000000006;Daniel Thomas;daniel.thomas@procureflow.example;scrypt$16384$8$1$5u+VytZPEs0YDBR4jIjPig==$Zp+98DBU5xmNQ1tDgX711YLzI+ZUrTeGj33gWNX5QkZjQ87NI+fNN3yJzPXbZpw2HCeiYktUNcG2wk9UQWyhFA==;MANAGER;HR;true
+a0000000-0000-4000-8000-000000000007;Meera Iyer;meera.iyer@procureflow.example;scrypt$16384$8$1$GjEnrQycEiLmn9YYHAzFTA==$5KplVmw0HQd8w2toj2/LYnQjpnjnneVzG2a+NvkLpMQJvGuFB1coNzJmRixT2Ok0WvpWl3mF7VZGS0IMYrabZg==;MANAGER;FIN;true
+a0000000-0000-4000-8000-000000000008;Arjun Rao;arjun.rao@procureflow.example;scrypt$16384$8$1$iZB9ECwpUayFRQ5ySYdIzQ==$QVKFYJXwM5VU02nTRcho64JnXcQfDWaYmW+zJQe0cJCGaAIRtDr/R4rp+JAK0cxyy+joonoE+xBzvH7RzWPmnQ==;ADMIN;IT;true
+a0000000-0000-4000-8000-000000000009;Old Account;old.account@procureflow.example;scrypt$16384$8$1$h8CE3MSQ3pnJmlNZif4VUg==$4hVmSuti5pqzoxNbfzp9lKSMuxPZE+DTLsrfwS2X03XLhh3AQiHc9uqo5JiCD3uafRMGyIJwnXFyVt9ETMwrsQ==;EMPLOYEE;HR;false

@@ -1,0 +1,4 @@
+sap.ui.define(['sap/fe/core/AppComponent'], AppComponent => {
+  'use strict'
+  return AppComponent.extend('procureflow.manager.Component', { metadata: { manifest: 'json' } })
+})

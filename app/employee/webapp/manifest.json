@@ -1,0 +1,175 @@
+{
+  "_version": "1.60.0",
+  "sap.app": {
+    "id": "procureflow.employee",
+    "type": "application",
+    "title": "My purchasing",
+    "applicationVersion": {
+      "version": "1.0.0"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/odata/v4/employee/",
+        "type": "OData",
+        "settings": {
+          "odataVersion": "4.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "procureflow.titles": {
+    "Requisitions": "My Requests"
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "extends": {
+      "extensions": {
+        "sap.ui.controllerExtensions": {
+          "sap.fe.templates.ListReport.ListReportController": {
+            "controllerName": "procureflow.shared.ListTitle"
+          }
+        }
+      }
+    },
+    "dependencies": {
+      "minUI5Version": "1.148.0",
+      "libs": {
+        "sap.m": {},
+        "sap.f": {},
+        "sap.ui.core": {},
+        "sap.fe.templates": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {
+          "operationMode": "Server",
+          "autoExpandSelect": true,
+          "earlyRequests": true
+        }
+      }
+    },
+    "routing": {
+      "config": {},
+      "routes": [
+        {
+          "pattern": ":?query:",
+          "name": "Dashboard",
+          "target": "Dashboard"
+        },
+        {
+          "pattern": "Requisitions:?query:",
+          "name": "RequisitionsList",
+          "target": "RequisitionsList"
+        },
+        {
+          "pattern": "Requisitions({key}):?query:",
+          "name": "RequisitionsDetails",
+          "target": "RequisitionsDetails"
+        }
+      ],
+      "targets": {
+        "Dashboard": {
+          "type": "Component",
+          "id": "Dashboard",
+          "name": "sap.fe.core.fpm",
+          "options": {
+            "settings": {
+              "viewName": "procureflow.employee.ext.Dashboard",
+              "contextPath": "/Requisitions"
+            }
+          }
+        },
+        "RequisitionsList": {
+          "type": "Component",
+          "id": "RequisitionsList",
+          "name": "sap.fe.templates.ListReport",
+          "options": {
+            "settings": {
+              "contextPath": "/Requisitions",
+              "initialLoad": "Enabled",
+              "variantManagement": "None",
+              "navigation": {
+                "Requisitions": {
+                  "detail": {
+                    "route": "RequisitionsDetails"
+                  }
+                }
+              },
+              "controlConfiguration": {
+                "@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "None"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "RequisitionsDetails": {
+          "type": "Component",
+          "id": "RequisitionsDetails",
+          "name": "sap.fe.templates.ObjectPage",
+          "options": {
+            "settings": {
+              "contextPath": "/Requisitions",
+              "editableHeaderContent": false,
+              "enhanceI18n": "i18n/details.properties",
+              "controlConfiguration": {
+                "items/@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "Multi",
+                    "enableExport": false,
+                    "personalization": false,
+                    "enablePaste": false,
+                    "disableCopyToClipboard": true,
+                    "creationMode": {
+                      "name": "Inline",
+                      "createAtEnd": true
+                    }
+                  }
+                },
+                "approvals/@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "None",
+                    "enableExport": false,
+                    "personalization": false,
+                    "enablePaste": false,
+                    "disableCopyToClipboard": true
+                  }
+                },
+                "history/@com.sap.vocabularies.UI.v1.LineItem": {
+                  "tableSettings": {
+                    "type": "ResponsiveTable",
+                    "selectionMode": "None",
+                    "enableExport": false,
+                    "personalization": false,
+                    "enablePaste": false,
+                    "disableCopyToClipboard": true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

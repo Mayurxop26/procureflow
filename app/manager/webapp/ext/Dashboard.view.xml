@@ -1,0 +1,64 @@
+<mvc:View controllerName="procureflow.manager.ext.Dashboard" height="100%"
+  xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:f="sap.f" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout"
+  xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+  core:require="{ format: 'procureflow/shared/format' }">
+  <f:DynamicPage id="page" toggleHeaderOnTitleClick="false" busy="{dash>/busy}">
+    <f:title>
+      <f:DynamicPageTitle id="title">
+        <f:heading><Title id="heading" text="Department Approvals" level="H1" /></f:heading>
+        <f:actions><Button id="inbox" type="Emphasized" text="Open Inbox" press=".onOpen" app:target="Requisitions" /></f:actions>
+      </f:DynamicPageTitle>
+    </f:title>
+    <f:content>
+      <VBox id="content">
+        <MessageStrip id="error" text="{dash>/error}" type="Error" showIcon="true" visible="{= !!${dash>/error} }" />
+        <HBox id="tiles" wrap="Wrap" class="sapUiSmallMarginBottom">
+          <GenericTile id="pendingTile" header="Pending" subheader="Need a decision" press=".onOpen" app:target="Requisitions" class="sapUiTinyMarginEnd sapUiTinyMarginBottom">
+            <TileContent footer="{ path: 'dash>/pending/amount', formatter: 'format.amount' }"><NumericContent value="{dash>/pending/requests}" valueColor="Critical" withMargin="false" /></TileContent>
+          </GenericTile>
+          <GenericTile id="approvedTile" header="Approved" subheader="Requests" press=".onOpen" app:target="Approvals" class="sapUiTinyMarginEnd sapUiTinyMarginBottom">
+            <TileContent footer="{ path: 'dash>/approved/amount', formatter: 'format.amount' }"><NumericContent value="{dash>/approved/requests}" valueColor="Good" withMargin="false" /></TileContent>
+          </GenericTile>
+          <GenericTile id="rejectedTile" header="Rejected" subheader="Requests" press=".onOpen" app:target="Approvals" class="sapUiTinyMarginEnd sapUiTinyMarginBottom">
+            <TileContent><NumericContent value="{dash>/rejected/requests}" valueColor="Error" withMargin="false" /></TileContent>
+          </GenericTile>
+        </HBox>
+        <l:Grid id="lists" width="auto" class="sapUiSmallNegativeMarginBeginEnd" defaultSpan="XL7 L12 M12 S12" hSpacing="1" vSpacing="1">
+          <Table id="waiting" items="{dash>/waiting}" noDataText="Nothing is waiting for you.">
+            <headerToolbar><OverflowToolbar design="Solid"><Title text="Waiting Longest" level="H2" /></OverflowToolbar></headerToolbar>
+            <columns>
+              <Column width="8.5rem"><Text text="Number" /></Column>
+              <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Purpose" /></Column>
+              <Column width="7rem" hAlign="End"><Text text="Total" /></Column>
+              <Column width="6rem"><Text text="Waiting" /></Column>
+            </columns>
+            <items>
+              <ColumnListItem type="Navigation" press=".onOpen" app:target="{dash>target}">
+                <ObjectIdentifier title="{dash>requisitionNo}" text="{dash>employeeName}" />
+                <Text text="{dash>description}" maxLines="2" />
+                <Text text="{ path: 'dash>totalAmount', formatter: 'format.amount' }" />
+                <Text text="{ path: 'dash>modifiedAt', formatter: 'format.waiting' }" />
+              </ColumnListItem>
+            </items>
+          </Table>
+          <Table id="decisions" items="{dash>/decisions}" noDataText="No decisions yet.">
+            <layoutData><l:GridData span="XL5 L12 M12 S12" /></layoutData>
+            <headerToolbar><OverflowToolbar design="Solid"><Title text="Latest Decisions" level="H2" /></OverflowToolbar></headerToolbar>
+            <columns>
+              <Column><Text text="Number" /></Column>
+              <Column width="7rem"><Text text="Decision" /></Column>
+              <Column width="7rem" hAlign="End"><Text text="Total" /></Column>
+            </columns>
+            <items>
+              <ColumnListItem type="Navigation" press=".onOpen" app:target="{dash>target}">
+                <ObjectIdentifier title="{dash>requisitionNo}" text="{dash>managerName}, {path: 'dash>decidedAt', formatter: 'format.date'}" />
+                <ObjectStatus text="{ path: 'dash>decision', formatter: 'format.statusName' }" state="{ path: 'dash>decision', formatter: 'format.statusState' }" />
+                <Text text="{ path: 'dash>totalAmount', formatter: 'format.amount' }" />
+              </ColumnListItem>
+            </items>
+          </Table>
+        </l:Grid>
+      </VBox>
+    </f:content>
+  </f:DynamicPage>
+</mvc:View>

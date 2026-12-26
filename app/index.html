@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in - ProcureFlow</title>
+  <link rel="icon" href="shared/logo.svg">
+  <link rel="stylesheet" href="shared/login.css">
+  <script src="shared/login.js" defer></script>
+</head>
+<body>
+  <aside>
+    <p class="brand"><img src="shared/logo-light.svg" alt="" width="32" height="32"> ProcureFlow</p>
+    <ol>
+      <li><strong>Request</strong> List what you need and what it should cost.</li>
+      <li><strong>Decide</strong> Your department's manager approves it or says why not.</li>
+      <li><strong>Trace</strong> Every step stays on record.</li>
+    </ol>
+  </aside>
+  <main>
+    <form id="login" novalidate>
+      <h1>Sign in</h1>
+      <p id="message" role="alert" hidden></p>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="username" required autofocus>
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" autocomplete="current-password" required>
+      <button type="submit">Sign in</button>
+      <p class="hint">Forgot your password? Ask an administrator to set a new one.</p>
+    </form>
+  </main>
+  <noscript>ProcureFlow needs JavaScript.</noscript>
+</body>
+</html>

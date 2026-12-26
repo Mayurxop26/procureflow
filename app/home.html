@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ProcureFlow</title>
+  <link rel="icon" href="shared/logo.svg">
+  <style>html, body { height: 100%; margin: 0; }</style>
+  <!-- xx-viewCache is off so that changes to a view show up on the next reload. -->
+  <script
+    id="sap-ui-bootstrap"
+    src="https://ui5.sap.com/1.148.15/resources/sap-ui-core.js"
+    data-sap-ui-theme="sap_horizon"
+    data-sap-ui-language="en"
+    data-sap-ui-formatLocale="en-IN"
+    data-sap-ui-async="true"
+    data-sap-ui-compatVersion="edge"
+    data-sap-ui-frameOptions="deny"
+    data-sap-ui-flexibilityServices="[]"
+    data-sap-ui-xx-viewCache="false"
+    data-sap-ui-resourceRoots='{
+      "procureflow.shared": "./shared/",
+      "procureflow.employee": "./employee/webapp/",
+      "procureflow.manager": "./manager/webapp/",
+      "procureflow.admin": "./admin/webapp/"
+    }'
+    data-sap-ui-onInit="module:procureflow/shared/shell"></script>
+</head>
+<body class="sapUiBody sapUiSizeCompact" id="content"></body>
+</html>

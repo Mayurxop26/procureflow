@@ -1,0 +1,34 @@
+/* Login page only. All other pages use the SAP Horizon theme. */
+* { box-sizing: border-box; margin: 0; }
+body {
+  min-height: 100vh; display: grid; grid-template-columns: minmax(20rem, 5fr) 7fr;
+  font: 1rem/1.5 "Segoe UI", system-ui, sans-serif; color: #1d2d3e; background: #f5f6f7;
+}
+aside { background: #00144a; color: #fff; padding: 3rem; display: flex; flex-direction: column; justify-content: space-between; }
+.brand { display: flex; align-items: center; gap: .75rem; font-size: 1.375rem; font-weight: 600; }
+ol { list-style: none; padding: 0; display: grid; gap: 1.5rem; max-width: 24rem; color: #c6d5ee; }
+li, .hint { text-wrap: balance; }
+li { border-left: 3px solid #4db1ff; padding-left: 1rem; }
+strong { display: block; color: #fff; font-size: 1.125rem; font-weight: 600; }
+main { display: grid; place-items: center; padding: 2rem 1.5rem; }
+form { width: 100%; max-width: 22rem; display: grid; }
+h1 { font-size: 1.75rem; font-weight: 600; margin-bottom: 1.5rem; }
+label { font-size: .875rem; margin-bottom: .25rem; color: #556b82; }
+input {
+  font: inherit; color: inherit; background: #fff; padding: .625rem .75rem; margin-bottom: 1.25rem;
+  border: 1px solid #758ca4; border-radius: .375rem;
+}
+button {
+  font: inherit; font-weight: 600; color: #fff; background: #0064d9; border: 0; border-radius: .5rem;
+  padding: .7rem; margin-top: .25rem; cursor: pointer;
+}
+button:hover { background: #0054b8; }
+button:disabled { opacity: .6; cursor: progress; }
+:focus-visible { outline: 2px solid #0032a5; outline-offset: 2px; }
+#message { background: #ffeaf4; color: #aa0808; border: 1px solid #ff8ebc; border-radius: .5rem; padding: .625rem .75rem; margin-bottom: 1.25rem; }
+.hint { margin-top: 1.25rem; font-size: .875rem; color: #556b82; }
+@media (max-width: 48rem) {
+  body { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
+  aside { padding: 1.25rem 1.5rem; }
+  ol { display: none; }
+}

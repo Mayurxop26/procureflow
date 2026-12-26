@@ -1,0 +1,93 @@
+<mvc:View controllerName="procureflow.admin.ext.Dashboard" height="100%"
+  xmlns="sap.m" xmlns:mvc="sap.ui.core.mvc" xmlns:f="sap.f" xmlns:core="sap.ui.core" xmlns:l="sap.ui.layout"
+  xmlns:viz="sap.viz.ui5.controls" xmlns:data="sap.viz.ui5.data" xmlns:feeds="sap.viz.ui5.controls.common.feeds"
+  xmlns:app="http://schemas.sap.com/sapui5/extension/sap.ui.core.CustomData/1"
+  core:require="{ format: 'procureflow/shared/format' }">
+  <f:DynamicPage id="page" toggleHeaderOnTitleClick="false" busy="{dash>/busy}">
+    <f:title>
+      <f:DynamicPageTitle id="title">
+        <f:heading><Title id="heading" text="Procurement Overview" level="H1" /></f:heading>
+        <f:actions><Button id="next" text="Open Reports" press=".onOpen" app:target="Reports" /></f:actions>
+      </f:DynamicPageTitle>
+    </f:title>
+    <f:content>
+      <VBox id="content">
+        <MessageStrip id="error" text="{dash>/error}" type="Error" showIcon="true" visible="{= !!${dash>/error} }" />
+        <HBox id="tiles" wrap="Wrap" class="sapUiSmallMarginBottom">
+          <GenericTile id="spendTile" header="Estimated Expenditure" subheader="{dash>/approved/requests} approved requests" frameType="TwoByOne" press=".onOpen" app:target="Reports" class="sapUiTinyMarginEnd sapUiTinyMarginBottom">
+            <TileContent><NumericContent value="{ path: 'dash>/approved/amount', formatter: 'format.amount' }" truncateValueTo="16" width="100%" withMargin="false" /></TileContent>
+          </GenericTile>
+          <GenericTile id="totalTile" header="All Requests" subheader="Including drafts" press=".onOpen" app:target="Requisitions" class="sapUiTinyMarginEnd sapUiTinyMarginBottom">
+            <TileContent><NumericContent value="{dash>/total}" withMargin="false" /></TileContent>
+          </GenericTile>
+          <GenericTile id="pendingTile" header="Pending" subheader="Waiting for managers" press=".onOpen" app:target="Requisitions" class="sapUiTinyMarginEnd sapUiTinyMarginBottom">
+            <TileContent><NumericContent value="{dash>/pending/requests}" valueColor="Critical" withMargin="false" /></TileContent>
+          </GenericTile>
+          <GenericTile id="rejectedTile" header="Rejected" subheader="Requests" press=".onOpen" app:target="Requisitions" class="sapUiTinyMarginEnd sapUiTinyMarginBottom">
+            <TileContent><NumericContent value="{dash>/rejected/requests}" valueColor="Error" withMargin="false" /></TileContent>
+          </GenericTile>
+        </HBox>
+        <l:Grid id="grid" width="auto" class="sapUiSmallNegativeMarginBeginEnd" defaultSpan="XL6 L6 M12 S12" hSpacing="1" vSpacing="1">
+          <Panel id="statusChartPanel" headerText="Requests by Status" backgroundDesign="Solid">
+            <viz:VizFrame id="statusChart" vizType="bar" width="100%" height="18rem" uiConfig="{ applicationSet: 'fiori' }">
+              <viz:dataset>
+                <data:FlattenedDataset data="{dash>/statuses}">
+                  <data:dimensions><data:DimensionDefinition name="Status" value="{dash>statusName}" /></data:dimensions>
+                  <data:measures><data:MeasureDefinition name="Requests" value="{dash>requests}" /></data:measures>
+                </data:FlattenedDataset>
+              </viz:dataset>
+              <viz:feeds>
+                <feeds:FeedItem uid="valueAxis" type="Measure" values="Requests" />
+                <feeds:FeedItem uid="categoryAxis" type="Dimension" values="Status" />
+              </viz:feeds>
+            </viz:VizFrame>
+          </Panel>
+          <Panel id="departmentChartPanel" headerText="Amount by Department" backgroundDesign="Solid">
+            <viz:VizFrame id="departmentChart" vizType="bar" width="100%" height="18rem" uiConfig="{ applicationSet: 'fiori' }">
+              <viz:dataset>
+                <data:FlattenedDataset data="{dash>/departments}">
+                  <data:dimensions><data:DimensionDefinition name="Department" value="{dash>departmentName}" /></data:dimensions>
+                  <data:measures><data:MeasureDefinition name="Requested (INR)" value="{dash>requestedAmount}" /><data:MeasureDefinition name="Approved (INR)" value="{dash>approvedAmount}" /></data:measures>
+                </data:FlattenedDataset>
+              </viz:dataset>
+              <viz:feeds>
+                <feeds:FeedItem uid="valueAxis" type="Measure" values="Requested (INR),Approved (INR)" />
+                <feeds:FeedItem uid="categoryAxis" type="Dimension" values="Department" />
+              </viz:feeds>
+            </viz:VizFrame>
+          </Panel>
+          <Table id="waiting" items="{dash>/waiting}" noDataText="Nothing is waiting.">
+            <headerToolbar><OverflowToolbar design="Solid"><Title text="Waiting Longest" level="H2" /></OverflowToolbar></headerToolbar>
+            <columns>
+              <Column><Text text="Number" /></Column>
+              <Column width="7rem" hAlign="End"><Text text="Total" /></Column>
+              <Column width="6rem"><Text text="Waiting" /></Column>
+            </columns>
+            <items>
+              <ColumnListItem type="Navigation" press=".onOpen" app:target="{dash>target}">
+                <ObjectIdentifier title="{dash>requisitionNo}" text="{dash>employeeName}, {dash>departmentName}" />
+                <Text text="{ path: 'dash>totalAmount', formatter: 'format.amount' }" />
+                <Text text="{ path: 'dash>modifiedAt', formatter: 'format.waiting' }" />
+              </ColumnListItem>
+            </items>
+          </Table>
+          <Table id="activity" items="{dash>/activity}" noDataText="No activity yet.">
+            <headerToolbar><OverflowToolbar design="Solid"><Title text="Latest Activity" level="H2" /></OverflowToolbar></headerToolbar>
+            <columns>
+              <Column width="8.5rem"><Text text="Number" /></Column>
+              <Column width="9rem"><Text text="New status" /></Column>
+              <Column minScreenWidth="Tablet" demandPopin="true"><Text text="Changed by" /></Column>
+            </columns>
+            <items>
+              <ColumnListItem type="Navigation" press=".onOpen" app:target="{dash>target}">
+                <ObjectIdentifier title="{dash>requisitionNo}" />
+                <ObjectStatus text="{ path: 'dash>newStatus', formatter: 'format.statusName' }" state="{ path: 'dash>newStatus', formatter: 'format.statusState' }" />
+                <ObjectIdentifier title="{dash>userName}" text="{ path: 'dash>timestamp', formatter: 'format.dateTime' }" />
+              </ColumnListItem>
+            </items>
+          </Table>
+        </l:Grid>
+      </VBox>
+    </f:content>
+  </f:DynamicPage>
+</mvc:View>

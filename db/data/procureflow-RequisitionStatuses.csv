@@ -1,0 +1,5 @@
+code;name;criticality
+DRAFT;Draft;0
+PENDING_APPROVAL;Pending approval;2
+APPROVED;Approved;3
+REJECTED;Rejected;1
